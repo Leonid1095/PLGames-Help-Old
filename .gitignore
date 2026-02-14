@@ -1,0 +1,79 @@
+# ==================== SECRETS & CREDENTIALS ====================
+# NEVER commit these files!
+*.env
+.env
+.env.*
+!.env.example
+
+# API Keys & Secrets
+*api-key*
+*apikey*
+*secret*
+!*example*
+
+# Certificates
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# ==================== DEPENDENCIES ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# ==================== DATABASES ====================
+*.sqlite
+*.sqlite3
+*.db
+database/
+!backend/seed-help-center.js
+
+# ==================== BUILD OUTPUT ====================
+dist/
+build/
+out/
+*.js.map
+*.d.ts.map
+
+# ==================== IDE & EDITORS ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ==================== OS ====================
+.DS_Store
+Thumbs.db
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ==================== LOGS ====================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# ==================== COVERAGE & TESTS ====================
+coverage/
+.nyc_output/
+*.lcov
+
+# ==================== TEMPORARY FILES ====================
+tmp/
+temp/
+*.tmp
+*.bak
+.cache/

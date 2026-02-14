@@ -1,0 +1,32 @@
+{
+  "name": "browser-ai-safety-extension",
+  "version": "1.0.0",
+  "description": "A browser-based AI safety assistant extension that helps users identify and manage unsafe content.",
+  "main": "src/background/index.ts",
+  "scripts": {
+    "build": "tsc && node postbuild.js",
+    "watch": "tsc --watch",
+    "lint": "eslint .",
+    "test": "jest"
+  },
+  "keywords": [
+    "browser",
+    "extension",
+    "AI",
+    "safety",
+    "assistant"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "eslint": "^7.32.0",
+    "jest": "^27.0.0",
+    "typescript": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.36",
+    "@types/jest": "^27.0.0",
+    "@typescript-eslint/eslint-plugin": "^5.0.0",
+    "@typescript-eslint/parser": "^5.0.0"
+  }
+}

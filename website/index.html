@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Безопасный интернет - умное расширение для браузера с AI помощником, защищающее от опасного контента и фишинга">
+    <meta name="keywords" content="безопасность, браузер, AI, защита, расширение, родительский контроль">
+    <title>🛡️ Безопасный интернет - AI помощник для безопасного серфинга</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <div class="nav-logo">
+                <span class="logo-icon">🛡️</span>
+                <span class="logo-text">Безопасный интернет</span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#features" class="nav-link">Возможности</a></li>
+                <li><a href="#ai" class="nav-link">AI Помощник</a></li>
+                <li><a href="#profiles" class="nav-link">Профили</a></li>
+                <li><a href="#github" class="nav-link">GitHub</a></li>
+                <li><a href="#projects" class="nav-link">Другие проекты</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="#download" class="btn btn-primary">Скачать</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    <span>Версия 1.0.0 • Open Source</span>
+                </div>
+                <h1 class="hero-title">
+                    Безопасный интернет<br>
+                    с <span class="gradient-text">AI помощником</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Умное браузерное расширение, которое защищает вас и ваших близких от фишинга,
+                    вредоносного контента и опасных сайтов. С искусственным интеллектом и родительским контролем.
+                </p>
+                <div class="hero-actions">
+                    <a href="#download" class="btn btn-large btn-primary">
+                        <span class="btn-icon">📥</span>
+                        Скачать расширение
+                    </a>
+                    <a href="#github" class="btn btn-large btn-secondary">
+                        <span class="btn-icon">⭐</span>
+                        GitHub
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">85%</div>
+                        <div class="stat-label">Готовности</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">23</div>
+                        <div class="stat-label">API Endpoints</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">6.6K</div>
+                        <div class="stat-label">Строк кода</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card glass">
+                    <div class="card-header">
+                        <div class="card-dots">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                        <div class="card-title">Безопасный интернет</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="demo-alert">
+                            <div class="alert-icon">⚠️</div>
+                            <div class="alert-content">
+                                <div class="alert-title">Обнаружен риск</div>
+                                <div class="alert-text">Этот сайт может быть опасным</div>
+                            </div>
+                        </div>
+                        <div class="demo-stats">
+                            <div class="demo-stat">
+                                <span class="demo-stat-icon">🛡️</span>
+                                <span class="demo-stat-text">152 угрозы заблокированы</span>
+                            </div>
+                            <div class="demo-stat">
+                                <span class="demo-stat-icon">🚫</span>
+                                <span class="demo-stat-text">89 рекламы скрыто</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Мощные возможности для защиты</h2>
+                <p class="section-subtitle">Всё, что нужно для безопасного интернета</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass" data-aos="fade-up">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI Помощник</h3>
+                    <p class="feature-description">
+                        Умный ассистент на базе GPT-3.5, который отвечает на вопросы о безопасности
+                        сайтов и помогает принимать правильные решения.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Анализ угроз в реальном времени</li>
+                        <li>Понятные объяснения рисков</li>
+                        <li>Персонализированные рекомендации</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon">👨‍👩‍👧</div>
+                    <h3 class="feature-title">Профили пользователей</h3>
+                    <p class="feature-description">
+                        Три уровня защиты для разных возрастных групп: дети, взрослые и пожилые люди.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Child - максимальная защита с PIN-кодом</li>
+                        <li>Adult - сбалансированный режим</li>
+                        <li>Senior - подробные объяснения</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon">🚫</div>
+                    <h3 class="feature-title">Блокировка рекламы</h3>
+                    <p class="feature-description">
+                        Интеллектуальный детектор вредоносной и навязчивой рекламы на веб-страницах.
+                    </p>
+                    <ul class="feature-list">
+                        <li>8+ типов рекламы распознаются</li>
+                        <li>CSS и DOM анализ</li>
+                        <li>Автоматическая нейтрализация</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon">⏸️</div>
+                    <h3 class="feature-title">Soft Control</h3>
+                    <p class="feature-description">
+                        Мягкие интервенции вместо жёстких блокировок - помогаем принять осознанное решение.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Pause & Confirm - пауза перед действием</li>
+                        <li>Checklist - проверочный лист</li>
+                        <li>Countdown - обратный отсчёт</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Детектор рисков</h3>
+                    <p class="feature-description">
+                        Автоматический анализ веб-страниц на наличие фишинговых элементов и угроз.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Phishing detection</li>
+                        <li>Urgency signals</li>
+                        <li>Fake elements анализ</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card glass" data-aos="fade-up" data-aos-delay="500">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Метрики и отчёты</h3>
+                    <p class="feature-description">
+                        Подробная статистика защиты и возможность отправки отчётов о подозрительных сайтах.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Отслеживание заблокированных угроз</li>
+                        <li>История действий</li>
+                        <li>Feedback система</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Section -->
+    <section class="section ai-section" id="ai">
+        <div class="container">
+            <div class="ai-content">
+                <div class="ai-visual">
+                    <div class="chat-window glass">
+                        <div class="chat-header">
+                            <div class="chat-avatar">🤖</div>
+                            <div class="chat-info">
+                                <div class="chat-name">AI Помощник</div>
+                                <div class="chat-status">
+                                    <span class="status-dot"></span> Онлайн
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-messages">
+                            <div class="message message-user">
+                                <div class="message-bubble">Этот сайт безопасен?</div>
+                            </div>
+                            <div class="message message-ai typing">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-bubble">
+                                    <div class="typing-indicator">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="message message-ai">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-bubble">
+                                    На основе анализа могу сказать, что сайт выглядит подозрительно.
+                                    Обнаружены признаки фишинга: срочные призывы к действию и
+                                    поддельные элементы доверия. Рекомендую не вводить личные данные.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-text">
+                    <div class="section-badge">
+                        <span class="badge-icon">✨</span>
+                        <span>Powered by GPT-3.5</span>
+                    </div>
+                    <h2 class="section-title">Умный AI помощник всегда рядом</h2>
+                    <p class="section-description">
+                        Искусственный интеллект анализирует контекст страницы, ваш профиль и
+                        историю действий, чтобы дать наиболее точные рекомендации по безопасности.
+                    </p>
+                    <div class="ai-features">
+                        <div class="ai-feature-item">
+                            <div class="ai-feature-icon">🧠</div>
+                            <div class="ai-feature-content">
+                                <h4>Контекстный анализ</h4>
+                                <p>Понимает ситуацию и даёт релевантные советы</p>
+                            </div>
+                        </div>
+                        <div class="ai-feature-item">
+                            <div class="ai-feature-icon">💬</div>
+                            <div class="ai-feature-content">
+                                <h4>Естественный диалог</h4>
+                                <p>Общается понятным языком, адаптируясь к профилю</p>
+                            </div>
+                        </div>
+                        <div class="ai-feature-item">
+                            <div class="ai-feature-icon">⚡</div>
+                            <div class="ai-feature-content">
+                                <h4>Мгновенные ответы</h4>
+                                <p>Получайте помощь в реальном времени</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profiles Section -->
+    <section class="section profiles-section" id="profiles">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Защита для всей семьи</h2>
+                <p class="section-subtitle">Индивидуальный подход к каждому возрасту</p>
+            </div>
+            <div class="profiles-grid">
+                <div class="profile-card glass" data-aos="zoom-in">
+                    <div class="profile-icon">👶</div>
+                    <h3 class="profile-name">Child</h3>
+                    <p class="profile-description">Максимальная защита для детей</p>
+                    <ul class="profile-features">
+                        <li>🔒 PIN-код для родительского контроля</li>
+                        <li>🚫 Строгая блокировка опасного контента</li>
+                        <li>📵 Ограничение доступа к настройкам</li>
+                        <li>🎯 Простые и понятные предупреждения</li>
+                    </ul>
+                    <div class="profile-badge">Рекомендовано до 13 лет</div>
+                </div>
+
+                <div class="profile-card glass featured" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="profile-icon">👨</div>
+                    <h3 class="profile-name">Adult</h3>
+                    <p class="profile-description">Сбалансированная защита</p>
+                    <ul class="profile-features">
+                        <li>⚖️ Баланс между безопасностью и свободой</li>
+                        <li>💡 Умные предупреждения</li>
+                        <li>📊 Детальная статистика</li>
+                        <li>🎛️ Гибкие настройки</li>
+                    </ul>
+                    <div class="profile-badge">Популярный выбор</div>
+                </div>
+
+                <div class="profile-card glass" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="profile-icon">👴</div>
+                    <h3 class="profile-name">Senior</h3>
+                    <p class="profile-description">Подробная защита с объяснениями</p>
+                    <ul class="profile-features">
+                        <li>📖 Детальные пояснения угроз</li>
+                        <li>🔍 Увеличенный текст интерфейса</li>
+                        <li>🎓 Обучающие подсказки</li>
+                        <li>🤝 Дружелюбный AI помощник</li>
+                    </ul>
+                    <div class="profile-badge">Для пожилых людей</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section class="section tech-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Современные технологии</h2>
+                <p class="section-subtitle">Построено на надёжном фундаменте</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item" data-aos="fade-up">
+                    <div class="tech-icon">⚡</div>
+                    <div class="tech-name">TypeScript</div>
+                    <div class="tech-description">Строгая типизация для надёжности</div>
+                </div>
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="50">
+                    <div class="tech-icon">🔧</div>
+                    <div class="tech-name">Chrome Manifest V3</div>
+                    <div class="tech-description">Современный стандарт расширений</div>
+                </div>
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tech-icon">🚀</div>
+                    <div class="tech-name">Node.js + Express</div>
+                    <div class="tech-description">Мощный backend сервер</div>
+                </div>
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="150">
+                    <div class="tech-icon">🗄️</div>
+                    <div class="tech-name">SQLite</div>
+                    <div class="tech-description">Быстрая локальная база данных</div>
+                </div>
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tech-icon">🤖</div>
+                    <div class="tech-name">OpenAI GPT-3.5</div>
+                    <div class="tech-description">AI для умных рекомендаций</div>
+                </div>
+                <div class="tech-item" data-aos="fade-up" data-aos-delay="250">
+                    <div class="tech-icon">🔐</div>
+                    <div class="tech-name">Security First</div>
+                    <div class="tech-description">HMAC, rate limiting, PIN защита</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GitHub Section -->
+    <section class="section github-section" id="github">
+        <div class="container">
+            <div class="github-card glass">
+                <div class="github-content">
+                    <div class="github-icon">⭐</div>
+                    <h2 class="github-title">Open Source проект</h2>
+                    <p class="github-description">
+                        Проект полностью открыт и доступен на GitHub. Присоединяйтесь к разработке,
+                        предлагайте улучшения или просто изучайте код.
+                    </p>
+                    <div class="github-stats">
+                        <div class="github-stat">
+                            <div class="stat-icon">📝</div>
+                            <div class="stat-info">
+                                <div class="stat-value">6.6K</div>
+                                <div class="stat-name">Lines of Code</div>
+                            </div>
+                        </div>
+                        <div class="github-stat">
+                            <div class="stat-icon">📦</div>
+                            <div class="stat-info">
+                                <div class="stat-value">31</div>
+                                <div class="stat-name">TypeScript Files</div>
+                            </div>
+                        </div>
+                        <div class="github-stat">
+                            <div class="stat-icon">🔌</div>
+                            <div class="stat-info">
+                                <div class="stat-value">23</div>
+                                <div class="stat-name">API Endpoints</div>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="https://github.com/yourusername/browser-ai-safety-extension" class="btn btn-large btn-github" target="_blank">
+                        <svg class="github-logo" width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                        </svg>
+                        Посмотреть на GitHub
+                    </a>
+                </div>
+                <div class="github-visual">
+                    <div class="code-preview glass">
+                        <div class="code-header">
+                            <div class="code-dots">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                            <div class="code-title">src/background/index.ts</div>
+                        </div>
+                        <div class="code-content">
+                            <pre><code><span class="code-keyword">import</span> { <span class="code-variable">UnifiedDecisionEngine</span> } <span class="code-keyword">from</span> <span class="code-string">'./engines'</span>;
+<span class="code-keyword">import</span> { <span class="code-variable">RiskCalculator</span> } <span class="code-keyword">from</span> <span class="code-string">'./engines'</span>;
+
+<span class="code-comment">// Initialize AI-powered decision engine</span>
+<span class="code-keyword">const</span> <span class="code-variable">engine</span> = <span class="code-keyword">new</span> <span class="code-function">UnifiedDecisionEngine</span>();
+
+<span class="code-keyword">async function</span> <span class="code-function">analyzeRisk</span>(<span class="code-variable">url</span>: <span class="code-type">string</span>) {
+  <span class="code-keyword">const</span> <span class="code-variable">result</span> = <span class="code-keyword">await</span> engine.<span class="code-function">analyze</span>(url);
+  <span class="code-keyword">return</span> result;
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Other Projects Section -->
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Другие проекты</h2>
+                <p class="section-subtitle">Ознакомьтесь с нашими разработками</p>
+            </div>
+            <div class="projects-grid">
+                <a href="https://svoboda3.ru/" target="_blank" class="project-card glass" data-aos="flip-left">
+                    <div class="project-header">
+                        <div class="project-icon">📄</div>
+                        <span class="project-status">В разработке</span>
+                    </div>
+                    <h3 class="project-title">PLGames Doki</h3>
+                    <p class="project-description">
+                        Инструменты для работы с документами - современное решение для управления
+                        и обработки документов.
+                    </p>
+                    <div class="project-link">
+                        svoboda3.ru →
+                    </div>
+                </a>
+
+                <a href="https://flaidns.duckdns.org/client" target="_blank" class="project-card glass" data-aos="flip-left" data-aos-delay="100">
+                    <div class="project-header">
+                        <div class="project-icon">🌐</div>
+                        <span class="project-status">В разработке</span>
+                    </div>
+                    <h3 class="project-title">FlaiDNS Client</h3>
+                    <p class="project-description">
+                        DNS клиент для управления динамическими DNS записями и доменами.
+                    </p>
+                    <div class="project-link">
+                        flaidns.duckdns.org →
+                    </div>
+                </a>
+
+                <a href="https://uwow-guide.online/" target="_blank" class="project-card glass" data-aos="flip-left" data-aos-delay="200">
+                    <div class="project-header">
+                        <div class="project-icon">🎮</div>
+                        <span class="project-status">В разработке</span>
+                    </div>
+                    <h3 class="project-title">PLGames Board</h3>
+                    <p class="project-description">
+                        Платформа для настольных игр с гайдами, правилами и интерактивными элементами.
+                    </p>
+                    <div class="project-link">
+                        uwow-guide.online →
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download Section -->
+    <section class="section download-section" id="download">
+        <div class="container">
+            <div class="download-card glass">
+                <div class="download-content">
+                    <h2 class="download-title">Готовы к безопасному интернету?</h2>
+                    <p class="download-description">
+                        Скачайте расширение прямо сейчас и начните защищённый серфинг уже сегодня.
+                        Бесплатно и с открытым исходным кодом.
+                    </p>
+                    <div class="download-actions">
+                        <a href="#" class="btn btn-large btn-primary">
+                            <span class="btn-icon">📥</span>
+                            Скачать для Chrome
+                        </a>
+                        <a href="#" class="btn btn-large btn-secondary">
+                            <span class="btn-icon">📖</span>
+                            Документация
+                        </a>
+                    </div>
+                    <div class="download-info">
+                        <div class="info-item">
+                            <span class="info-icon">✅</span>
+                            <span>Бесплатно</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🔓</span>
+                            <span>Open Source</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">🔒</span>
+                            <span>Без рекламы</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="logo-icon">🛡️</span>
+                        <span class="logo-text">Безопасный интернет</span>
+                    </div>
+                    <p class="footer-description">
+                        Open Source расширение для браузера, защищающее от фишинга,
+                        вредоносного контента и опасных сайтов с помощью AI.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" title="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Продукт</h4>
+                        <ul>
+                            <li><a href="#features">Возможности</a></li>
+                            <li><a href="#ai">AI Помощник</a></li>
+                            <li><a href="#profiles">Профили</a></li>
+                            <li><a href="#download">Скачать</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Разработка</h4>
+                        <ul>
+                            <li><a href="#github">GitHub</a></li>
+                            <li><a href="#">Документация</a></li>
+                            <li><a href="#">Roadmap</a></li>
+                            <li><a href="#">API</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Проекты</h4>
+                        <ul>
+                            <li><a href="https://svoboda3.ru/" target="_blank">PLGames Doki</a></li>
+                            <li><a href="https://flaidns.duckdns.org/client" target="_blank">FlaiDNS</a></li>
+                            <li><a href="https://uwow-guide.online/" target="_blank">PLGames Board</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Безопасный интернет. Все права защищены.</p>
+                <p>Сделано с ❤️ для безопасного интернета</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

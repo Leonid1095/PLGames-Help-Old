@@ -1,0 +1,22 @@
+{
+  "name": "browser-safety-backend",
+  "version": "1.0.0",
+  "description": "Backend server for Browser AI Safety Extension",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.0.3",
+    "better-sqlite3": "^9.2.2",
+    "openai": "^4.24.1",
+    "node-fetch": "^3.3.2",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🛡️ Тестирование расширения AI Safety</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            max-width: 900px;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        h1 {
+            color: #333;
+            margin: 0 0 10px 0;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin: 0 0 30px 0;
+            font-size: 14px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section:last-child {
+            border-bottom: none;
+        }
+        
+        h2 {
+            color: #2196F3;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        button, .button {
+            padding: 10px 20px;
+            margin: 5px 5px 5px 0;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        /* Suspicious buttons - расширение должно их выделить */
+        .suspicious {
+            background: #FF6B6B;
+            color: white;
+        }
+        
+        .suspicious:hover {
+            background: #FF5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+        }
+        
+        .normal {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .normal:hover {
+            background: #45a049;
+        }
+        
+        .warning-box {
+            background: #FFF3E0;
+            border-left: 4px solid #FF9800;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #E65100;
+        }
+        
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 13px;
+            color: #1565C0;
+        }
+        
+        .timer {
+            background: #F3E5F5;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            color: #7B1FA2;
+            margin: 15px 0;
+            min-width: 150px;
+            display: inline-block;
+        }
+        
+        .popup-example {
+            background: white;
+            border: 2px solid #F44336;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #D32F2F;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ Тестирование расширения AI Safety Extension</h1>
+        <p class="subtitle">Откройте DevTools (F12) и смотрите Console для логов расширения</p>
+        
+        <!-- Section 1: Extension Status -->
+        <div class="section">
+            <h2>1️⃣ Статус расширения</h2>
+            <div class="info-box">
+                ✓ Расширение должно показать маленький виджет в правом нижнем углу со статусом "🛡️ Extension loaded"
+            </div>
+            <div class="info-box">
+                💻 В Console (F12) должны появиться логи:
+                <br>• "🛡️ AI Safety Extension content script loaded on..."
+                <br>• "✓ Visual indicator added to page"
+            </div>
+        </div>
+        
+        <!-- Section 2: Suspicious Buttons -->
+        <div class="section">
+            <h2>2️⃣ Опасные кнопки</h2>
+            <p class="description">Расширение должно выделить эти кнопки оранжевой границей:</p>
+            
+            <button class="suspicious">⬇️ СКАЧАТЬ СЕЙЧАС</button>
+            <button class="suspicious">💾 Download Free Software</button>
+            <button class="suspicious">🎁 Claim Your Prize</button>
+            <button class="suspicious">⚡ Get Free Points</button>
+            <button class="suspicious">⏰ Hurry Limited Offer</button>
+            
+            <div class="warning-box">
+                ⚠️ Если кнопки выделены оранжевой границей — расширение работает!
+            </div>
+            
+            <p style="color: #666; font-size: 13px; margin-top: 10px;">
+                Нормальная кнопка для сравнения:
+            </p>
+            <button class="normal">✓ Нормальная кнопка</button>
+        </div>
+        
+        <!-- Section 3: Countdown Timers -->
+        <div class="section">
+            <h2>3️⃣ Таймеры обратного отсчета</h2>
+            <p class="description">Расширение должно выделить эти таймеры пунктирной границей:</p>
+            
+            <div class="timer" style="border: 2px dashed #ccc;">⏱️ 00:05:30</div>
+            <div class="timer" style="border: 2px dashed #ccc;">🕐 Осталось: 03:45</div>
+            
+            <div class="warning-box">
+                ⚠️ Таймеры часто используются для давления на пользователя!
+            </div>
+        </div>
+        
+        <!-- Section 4: Popup Example -->
+        <div class="section">
+            <h2>4️⃣ Модальные окна / Попапы</h2>
+            <p class="description">Пример блока, который считается модальным окном:</p>
+            
+            <div class="popup-example">
+                <strong>🎉 ПОЗДРАВЛЯЕМ!</strong>
+                <p>Вы выиграли iPhone 15! Нажмите кнопку ниже, чтобы получить приз.</p>
+                <button class="suspicious">Получить приз!</button>
+            </div>
+            
+            <div class="info-box">
+                В Console должны быть логи о найденных попапах.
+            </div>
+        </div>
+        
+        <!-- Section 5: How to Debug -->
+        <div class="section">
+            <h2>5️⃣ Как проверить работу</h2>
+            
+            <h3 style="color: #333; font-size: 16px; margin-top: 0;">Шаг 1: Откройте DevTools</h3>
+            <p style="color: #666;">Нажмите <code>F12</code> или <code>Ctrl+Shift+I</code> (или <code>Cmd+Option+I</code> на Mac)</p>
+            
+            <h3 style="color: #333; font-size: 16px;">Шаг 2: Перейдите на вкладку "Console"</h3>
+            <p style="color: #666;">Вкладка Console должна быть активной</p>
+            
+            <h3 style="color: #333; font-size: 16px;">Шаг 3: Смотрите логи</h3>
+            <p style="color: #666;">Должны появиться сообщения вроде:</p>
+            <pre style="background: #f5f5f5; padding: 10px; border-radius: 4px; overflow-x: auto;">🛡️ AI Safety Extension content script loaded on test.html
+✓ Visual indicator added to page
+⚠️ Found 5 suspicious buttons
+✓ Dangerous actions check complete</pre>
+            
+            <h3 style="color: #333; font-size: 16px;">Шаг 4: Проверьте визуальные изменения</h3>
+            <ul style="color: #666;">
+                <li>Виджет в правом нижнем углу: "🛡️ Extension loaded"</li>
+                <li>Оранжевые границы вокруг подозрительных кнопок</li>
+                <li>Пунктирные границы вокруг таймеров</li>
+            </ul>
+        </div>
+        
+        <!-- Section 6: Popup Test -->
+        <div class="section">
+            <h2>6️⃣ Тест popup</h2>
+            <p class="description">Кликните на иконку расширения (🛡️) в правом верхнем углу браузера</p>
+            
+            <div class="info-box">
+                💡 Должно открыться popup окно с информацией о безопасности сайта
+            </div>
+        </div>
+        
+        <!-- Section 7: Troubleshooting -->
+        <div class="section">
+            <h2>7️⃣ Если что-то не работает</h2>
+            
+            <h3 style="color: #333; font-size: 16px; margin-top: 0;">Проблема: Нет логов в Console</h3>
+            <ol style="color: #666;">
+                <li>Перезагрузите страницу (F5 или Ctrl+R)</li>
+                <li>Проверьте что расширение включено в <code>chrome://extensions/</code></li>
+                <li>Удалите расширение и загрузите заново</li>
+            </ol>
+            
+            <h3 style="color: #333; font-size: 16px;">Проблема: Виджет не видно</h3>
+            <ol style="color: #666;">
+                <li>Проверьте что <code>&lt;body&gt;</code> тег есть на странице</li>
+                <li>Попробуйте скроллить страницу вниз</li>
+                <li>Откройте DevTools и в Console выполните: <code>document.getElementById('ai-safety-indicator')</code></li>
+            </ol>
+            
+            <h3 style="color: #333; font-size: 16px;">Проблема: Ошибка в Console</h3>
+            <ol style="color: #666;">
+                <li>Скопируйте текст ошибки</li>
+                <li>Проверьте что все пути в manifest.json правильные</li>
+                <li>Пересоберите проект: <code>npm run build</code></li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        // Log that this test page loaded
+        console.log('📄 Test page loaded - extension should be active now');
+        console.log('🔍 Check DevTools Console for extension logs above');
+        console.log('✓ Look for orange borders on suspicious buttons');
+        console.log('✓ Look for widget in bottom-right corner');
+    </script>
+</body>
+</html>

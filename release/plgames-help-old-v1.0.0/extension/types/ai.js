@@ -1,0 +1,3 @@
+/**
+ * AI Response & Context Types
+ */
