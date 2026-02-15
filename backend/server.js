@@ -705,6 +705,10 @@ app.use('/api/reports', reportFeedbackRoutes);
 const aiCopilotRoutes = require('./routes/ai-copilot');
 app.use('/api/ai', aiCopilotRoutes);
 
+// Analytics Routes (Collect anonymous usage data with consent)
+const analyticsRoutes = require('./routes/analytics');
+app.use('/api/analytics', analyticsRoutes);
+
 // ========== START SERVER ==========
 
 app.listen(PORT, () => {

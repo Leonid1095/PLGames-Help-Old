@@ -7,6 +7,12 @@ import { getUserId, safeFetch, handleApiError, sendMetricsToBackend } from '../s
 import type { Stats, ExtensionState, DomainCheckResponse, ReportResponse } from '../shared/types';
 import { getCurrentProfile } from './profile-selector';
 import { PROFILE_ICONS } from '../types/profiles';
+import {
+  hasAnalyticsConsent,
+  setAnalyticsConsent,
+  trackPageView,
+  trackFeatureUse
+} from '../shared/analytics';
 
 
 // Initialize popup
@@ -16,6 +22,9 @@ document.addEventListener('DOMContentLoaded', () => {
   loadStatistics();
   checkPauseStatus();
   displayCurrentProfile();
+
+  // Show analytics consent if not yet decided
+  setTimeout(() => showAnalyticsConsent(), 1000); // Delay to not interfere with initial load
 });
 
 /**
@@ -65,8 +74,21 @@ function setupEventListeners(): void {
   // Settings button
   const settingsBtn = document.getElementById('settingsBtn');
   if (settingsBtn) {
-    settingsBtn.addEventListener('click', () => {
-      chrome.runtime.openOptionsPage();
+    settingsBtn.addEventListener('click', async () => {
+      try {
+        console.log('Opening settings...');
+        // Try using openOptionsPage first
+        if (chrome.runtime.openOptionsPage) {
+          await chrome.runtime.openOptionsPage();
+        } else {
+          // Fallback: open in new tab
+          await chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html') });
+        }
+      } catch (err) {
+        console.error('Failed to open settings:', err);
+        // Last resort: open in new tab
+        chrome.tabs.create({ url: chrome.runtime.getURL('options/options.html') });
+      }
     });
   }
 
@@ -524,6 +546,98 @@ async function displayCurrentProfile(): Promise<void> {
   } catch (err) {
     console.error('Failed to display profile:', err);
   }
+}
+
+/**
+ * Show analytics consent dialog
+ */
+async function showAnalyticsConsent(): Promise<void> {
+  const hasConsent = await hasAnalyticsConsent();
+
+  if (hasConsent !== null) {
+    // User already made a decision
+    if (hasConsent) {
+      await trackPageView('popup');
+    }
+    return;
+  }
+
+  // Create consent dialog
+  const dialog = document.createElement('div');
+  dialog.style.cssText = `
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+  `;
+
+  dialog.innerHTML = `
+    <div style="
+      background: white;
+      padding: 24px;
+      border-radius: 12px;
+      max-width: 320px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    ">
+      <h3 style="margin: 0 0 12px 0; font-size: 18px; color: #2c3e50;">
+        📊 Помогите улучшить продукт
+      </h3>
+      <p style="margin: 0 0 16px 0; font-size: 14px; line-height: 1.5; color: #555;">
+        Разрешите собирать анонимные данные об использовании для улучшения качества продукта?
+      </p>
+      <p style="margin: 0 0 20px 0; font-size: 12px; color: #999;">
+        Мы не собираем личные данные. Только статистика использования функций.
+      </p>
+      <div style="display: flex; gap: 8px;">
+        <button id="analyticsAccept" style="
+          flex: 1;
+          padding: 10px;
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        ">Разрешить</button>
+        <button id="analyticsDecline" style="
+          flex: 1;
+          padding: 10px;
+          background: #e0e0e0;
+          color: #555;
+          border: none;
+          border-radius: 8px;
+          font-size: 14px;
+          font-weight: 600;
+          cursor: pointer;
+        ">Отказаться</button>
+      </div>
+    </div>
+  `;
+
+  document.body.appendChild(dialog);
+
+  // Handle accept
+  const acceptBtn = dialog.querySelector('#analyticsAccept');
+  acceptBtn?.addEventListener('click', async () => {
+    await setAnalyticsConsent(true);
+    await trackPageView('popup');
+    await trackFeatureUse('Analytics', 'Consent Granted');
+    dialog.remove();
+  });
+
+  // Handle decline
+  const declineBtn = dialog.querySelector('#analyticsDecline');
+  declineBtn?.addEventListener('click', async () => {
+    await setAnalyticsConsent(false);
+    dialog.remove();
+  });
 }
 
 // Make this file a module to avoid naming conflicts

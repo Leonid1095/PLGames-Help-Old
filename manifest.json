@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "🛡️ Безопасный интернет",
+  "name": "PLGames Help - Безопасный интернет",
   "version": "1.0.0",
-  "description": "Спокойный помощник для безопасного серфинга",
+  "description": "AI-помощник для защиты от фишинга, вредоносного контента и опасных сайтов. От PLGames.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -17,7 +17,7 @@
   ],
   "action": {
     "default_popup": "src/popup/popup.html",
-    "default_title": "🛡️ Безопасный интернет"
+    "default_title": "PLGames Help - Безопасный интернет"
   },
   "background": {
     "service_worker": "src/background/index.ts"
