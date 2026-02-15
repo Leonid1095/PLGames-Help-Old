@@ -252,7 +252,7 @@ app.post('/api/report', (req, res) => {
   }
 });
 
-// 3. AI Assistant Chat
+// 3. AI Assistant Chat (Cloudflare Workers AI)
 app.post('/api/ai-chat', async (req, res) => {
   const { message, user_id } = req.body;
 
@@ -260,23 +260,28 @@ app.post('/api/ai-chat', async (req, res) => {
     return res.status(400).json({ error: 'Message is required' });
   }
 
-  if (!process.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY === 'your-openai-api-key-here') {
+  if (!process.env.CLOUDFLARE_ACCOUNT_ID || !process.env.CLOUDFLARE_API_TOKEN) {
     return res.json({
-      response: 'Извините, AI помощник временно недоступен. Пожалуйста, настройте OpenAI API ключ в .env файле.',
+      response: 'Извините, AI помощник временно недоступен.',
       is_mock: true
     });
   }
 
   try {
-    const { OpenAI } = require('openai');
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    const model = process.env.AI_MODEL || '@cf/meta/llama-3.1-8b-instruct';
+    const cfUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`;
 
-    const completion = await openai.chat.completions.create({
-      model: process.env.AI_MODEL || 'gpt-3.5-turbo',
-      messages: [
-        {
-          role: 'system',
-          content: `Ты - AI помощник для расширения "Безопасный интернет". 
+    const cfResponse = await fetch(cfUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: 'system',
+            content: `Ты - AI помощник для расширения "Безопасный интернет".
 Твоя задача - помогать пользователям оставаться в безопасности онлайн.
 
 Правила:
@@ -292,18 +297,24 @@ app.post('/api/ai-chat', async (req, res) => {
 - "Что делать если попал на фишинг?"
 - "Как защититься от мошенников?"
 - "Стоит ли доверять этому письму?"`
-        },
-        {
-          role: 'user',
-          content: message
-        }
-      ],
-      max_tokens: parseInt(process.env.AI_MAX_TOKENS) || 500,
-      temperature: parseFloat(process.env.AI_TEMPERATURE) || 0.7
+          },
+          {
+            role: 'user',
+            content: message
+          }
+        ],
+        max_tokens: parseInt(process.env.AI_MAX_TOKENS) || 500
+      })
     });
 
-    const response = completion.choices[0].message.content;
-    const tokensUsed = completion.usage.total_tokens;
+    const data = await cfResponse.json();
+
+    if (!data.success || !data.result) {
+      throw new Error(data.errors?.[0]?.message || 'Cloudflare AI error');
+    }
+
+    const response = data.result.response;
+    const tokensUsed = data.result.usage?.total_tokens || 0;
 
     // Save to database
     db.prepare(`

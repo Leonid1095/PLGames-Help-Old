@@ -1,44 +1,55 @@
 const express = require('express');
 const router = express.Router();
-const { OpenAI } = require('openai');
 const db = require('../db');
 
-// Route: POST /api/ai/analyze-context
+// Route: POST /api/ai/analyze-context (Cloudflare Workers AI)
 router.post('/analyze-context', async (req, res) => {
-  const { 
-    riskLevel, 
-    reasons, 
-    pageType, 
-    userProfile, 
+  const {
+    riskLevel,
+    reasons,
+    pageType,
+    userProfile,
     userAction,
     context // url, title, etc.
   } = req.body;
 
-  if (!process.env.OPENAI_API_KEY) {
-    return res.status(503).json({ 
-      error: 'AI service unavailable (Key missing)',
+  if (!process.env.CLOUDFLARE_ACCOUNT_ID || !process.env.CLOUDFLARE_API_TOKEN) {
+    return res.status(503).json({
+      error: 'AI service unavailable',
       fallback: getFallbackResponse(riskLevel, userProfile)
     });
   }
 
   try {
-    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-    
+    const model = process.env.AI_MODEL || '@cf/meta/llama-3.1-8b-instruct';
+    const cfUrl = `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/${model}`;
+
     const systemPrompt = constructSystemPrompt(userProfile);
     const userMessage = constructUserMessage({ riskLevel, reasons, pageType, userAction, context });
 
-    const completion = await openai.chat.completions.create({
-      model: process.env.AI_MODEL || 'gpt-4o-mini', // Prefer faster/cheaper model
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userMessage }
-      ],
-      max_tokens: 300,
-      temperature: 0.3 // Lower temperature for more consistent safety advice
+    const cfResponse = await fetch(cfUrl, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userMessage }
+        ],
+        max_tokens: 300
+      })
     });
 
-    const aiResponseText = completion.choices[0].message.content;
-    const tokensUsed = completion.usage.total_tokens;
+    const data = await cfResponse.json();
+
+    if (!data.success || !data.result) {
+      throw new Error(data.errors?.[0]?.message || 'Cloudflare AI error');
+    }
+
+    const aiResponseText = data.result.response;
+    const tokensUsed = data.result.usage?.total_tokens || 0;
 
     // Log interaction
     db.prepare(`
@@ -46,16 +57,10 @@ router.post('/analyze-context', async (req, res) => {
       VALUES (?, ?, ?, ?)
     `).run(req.body.userId || 'anonymous', JSON.stringify(req.body), aiResponseText, tokensUsed);
 
-    // Parse specific structure if JSON invoked, but we asked for text format in prompt usually.
-    // However, the requirement is "AI RESPONSE STRUCTURE: What, Why, Safer options".
-    // We can ask the AI to output JSON or just structured text. 
-    // Let's stick to JSON output for the frontend to render nicely.
-    
     let structuredResponse;
     try {
       structuredResponse = JSON.parse(aiResponseText);
     } catch (e) {
-      // Fallback if AI didn't return JSON
       structuredResponse = {
         whatIsHappening: "We detected potential risk.",
         whyIsItRisky: aiResponseText,
@@ -70,7 +75,7 @@ router.post('/analyze-context', async (req, res) => {
 
   } catch (error) {
     console.error('AI Analysis failed:', error);
-    res.status(500).json({ 
+    res.status(500).json({
       error: 'AI analysis failed',
       fallback: getFallbackResponse(riskLevel, userProfile)
     });
@@ -84,7 +89,7 @@ function constructSystemPrompt(profile) {
     senior: "calm, reassuring, slow and detailed explanation."
   };
 
-  return `You are a Context-Aware Safety Co-pilot in a browser. 
+  return `You are a Context-Aware Safety Co-pilot in a browser.
 Your goal is to explain risks to the user and help them make safe decisions.
 You are NOT a generic chatbot. You are a safety mechanism.
 
@@ -93,7 +98,7 @@ TONE: ${tones[profile] || tones.adult}
 
 CONSTRAINTS:
 1. Max 5 sentences total.
-2. Use advisory language ("might be risky", "often used in"). 
+2. Use advisory language ("might be risky", "often used in").
 3. NEVER say "This is a scam" or "fraud" or "criminal" (no certainty).
 4. NEVER say "I am an AI" or "As an AI model".
 5. Output MUST be valid JSON with keys: "whatIsHappening", "whyIsItRisky", "saferOptions".
@@ -116,7 +121,6 @@ function constructUserMessage({ riskLevel, reasons, pageType, userAction, contex
 }
 
 function getFallbackResponse(riskLevel, profile) {
-  // Static fallbacks if AI fails
   if (profile === 'child') {
     return {
       whatIsHappening: "This looks unsafe.",
