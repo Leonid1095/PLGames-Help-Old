@@ -102,7 +102,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
  */
 async function handleAIRequest(context) {
     try {
-        const response = await fetch('http://localhost:3000/api/ai/analyze-context', {
+        const response = await fetch('https://plgames-help-old.duckdns.org/api/ai/analyze-context', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'

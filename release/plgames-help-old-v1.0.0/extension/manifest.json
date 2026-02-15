@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "🛡️ Безопасный интернет",
+  "name": "Безопасный интернет",
   "version": "1.0.0",
   "description": "Спокойный помощник для безопасного серфинга",
   "permissions": [
@@ -11,13 +11,13 @@
     "tabs"
   ],
   "host_permissions": [
-    "http://localhost:3000/*",
+    "https://plgames-help-old.duckdns.org/*",
     "https://*/*",
     "http://*/*"
   ],
   "action": {
     "default_popup": "popup/popup.html",
-    "default_title": "🛡️ Безопасный интернет"
+    "default_title": "Безопасный интернет"
   },
   "background": {
     "service_worker": "background/index.js",

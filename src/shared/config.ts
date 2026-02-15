@@ -10,8 +10,8 @@ export const getApiBaseUrl = (): string => {
     return customUrl;
   }
   
-  // Default to localhost for development
-  return 'http://localhost:3000/api';
+  // Production server
+  return 'https://plgames-help-old.duckdns.org/api';
 };
 
 // Export as constant for convenience
